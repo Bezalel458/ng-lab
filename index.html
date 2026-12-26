@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for dr kwun kei (eric) ng &middot; centre for sleep and cognition / tmr</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the structure-function work, and where I think I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Altered salience network structure-function integration underlies the decline in cognitive flexibility during aging</i>, Qian, Yue, Ng, Leong, Ji, Venketasubramanian, Hilal, Chen, Chee, Bassett &amp; Zhou, PLoS Biology 24(4), 2026 &nbsp;·&nbsp; and <i>Heart-brain mapping</i>, J Cereb Blood Flow Metab 44(7), 2024.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Coupling and decoupling, tracked longitudinally into cognitive decline.<span class="sting">change over time is a difference of two noisy measures, and differences lose reliability fast.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The design links longitudinal change in structure-function integration to longitudinal change in cognitive flexibility. Both sides are <em>difference scores</em>, and difference scores have a property that is easy to forget: the reliability of a change is much lower than the reliability of either measurement.</p>
+          <p>The arithmetic is unforgiving. For two measurements of equal variance, the reliability of their difference is <span class="eq">(&rho; &minus; r<sub>12</sub>) / (1 &minus; r<sub>12</sub>)</span>, where <em>&rho;</em> is test-retest reliability and <em>r<sub>12</sub></em> the correlation between timepoints. Functional connectivity test-retest is typically moderate, so a change score built from it can have reliability close to zero while each timepoint looks acceptable.</p>
+          <p>Then the correlation between two such change scores is attenuated by the square root of the product of both reliabilities, which is why brain-change to cognition-change correlations are usually small and unstable. The next tab is this arithmetic, made visible.</p>
+          <p>The responses are known: latent change score models, which estimate change as a latent variable and do not inherit the full measurement error, or more than two timepoints so that a slope can be fitted rather than a difference taken.</p>
+          <p class="why">this is the single biggest statistical tax on longitudinal imaging, and it is partly avoidable.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">The function side is BOLD, in an ageing cohort.<span class="sting">the haemodynamic response function changes with vascular ageing. coupling is measured through it.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Alignment between a structural connectome and a resting-state signal is computed on BOLD, which is neural activity passed through a haemodynamic filter. In an ageing cohort that filter is <em>not stationary</em>: arteriolar stiffening and reduced cerebrovascular reactivity change its shape over exactly the timescale the study is tracking.</p>
+          <p>So a longitudinal decrease in alignment has two readings. Neural reorganisation, which is the interesting one and the paper&rsquo;s. Or a drifting haemodynamic transfer function, which would reduce alignment between structure and the measured signal without any change in the underlying organisation.</p>
+          <p>This is the one thing on the paper I have written code for. <em>My final-year thesis estimated subject-specific haemodynamic response functions from resting-state fMRI in the ADNI cohort</em>, which is an ageing cohort with the same concern. Recomputing coupling with per-subject, per-visit response functions would separate the two readings on data that already exists.</p>
+          <p class="why">the tool for this is the one I spent my final year building.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Coupling and liberality as a ratio of spectral energies.<span class="sting">ratios of noisy quantities behave badly, especially when the denominator can get small.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Defining alignment and decoupling as energy in low and high graph-frequency bands is elegant, and expressing the result as a ratio makes it scale-free, which is usually what you want.</p>
+          <p>The cost is distributional. A ratio of two noisy positive quantities is <em>skewed and heavy-tailed</em>, and its variance is dominated by occasions when the denominator happens to be small. Parametric tests on such a quantity can be badly calibrated even when both components are well behaved, and the problem is worse in exactly the subjects with the noisiest data.</p>
+          <p>Cheap fixes: analyse on a log scale, which makes a ratio a difference and is usually close to symmetric; or report the two energies as separate outcomes alongside the ratio so a reader can see which one is moving.</p>
+          <p class="why">the quantity is well motivated; its distribution deserves a look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am writing to you directly because Prof Zhou&rsquo;s out-of-office names you for lab matters, and because the work I would be doing is yours: pipelines, applied statistics, and the places where the two meet.</p>
+    <p class="lead">At University Medical Center Groningen I built an automated FSL and Luigi diffusion pipeline that ran unattended across a cohort and computed PSMD. My thesis then estimated subject-specific haemodynamic response functions from resting-state fMRI. Structural connectomes and resting-state signals are the two halves of that, which is what your 2026 paper puts together.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>reliable measurements, unreliable change</h2></div>
+    <p class="mine"><b>Each individual measurement below has the reliability you choose.</b> The change score is just the difference between two of them. Watch what the difference does to reliability, and to the correlation it can support. <span class="eq">&rho;<sub>&Delta;</sub> = (&rho; &minus; r<sub>12</sub>) / (1 &minus; r<sub>12</sub>)</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated reliability of a change score as a function of test-retest reliability" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="test retest reliability">
+        <button id="r-60" aria-pressed="false">test-retest 0.60</button>
+        <button id="r-75" aria-pressed="true">0.75</button>
+        <button id="r-90" aria-pressed="false">0.90</button>
+      </span>
+      <span class="seg" role="group" aria-label="resample">
+        <button id="redraw" aria-pressed="false">new cohort</button>
+      </span>
+      <span class="hint" id="hint">test-retest 0.75: each measure looks acceptable, and the change score does not.</span>
+    </div>
+    <p class="caveat">Simulation. Two timepoints per person with the stated test-retest reliability and a true underlying change that correlates 0.40 with a true cognitive change. The observed correlation between change scores is what a study would report. Illustrative of standard classical test theory, not specific to any dataset.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>A change score <strong>subtracts the stable part and keeps the error</strong>. The signal common to both timepoints cancels; the independent noise in each adds.</p>
+    <p>So reliability that looks fine per timepoint can be close to useless per change, and <strong>the correlation between two change scores is attenuated by both</strong>, which is why brain-change to cognition-change effects are small so often.</p>
+    <p>This is not a reason to avoid longitudinal designs. It is a reason to <strong>model change as latent rather than compute it as a difference</strong>, which recovers much of the loss without any new data.</p>
+    <p>And where a third timepoint is possible, a fitted slope is dramatically better than a difference, because it uses the within-person trajectory instead of two endpoints.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>Subject-specific haemodynamic response estimation from resting-state fMRI, from my ADNI thesis, for the coupling-in-an-ageing-cohort question.</div></li>
+      <li><span>02</span><div>A diffusion pipeline built in FSL and Luigi at UMCG Groningen, run unattended across a cohort, for the structural connectome half.</div></li>
+      <li><span>03</span><div>Applied statistics as a working habit rather than a final step: reliability, attenuation, latent change, and distributions checked before tests are chosen.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version-controlled and documented well enough for the next person to rerun.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the structure-function work, and where I think I could contribute.","Why a <b>change score</b> is so much less reliable than what it is made of.","Four years of pipelines, and the statistics that stop them lying."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){
+  if(!qw) return;
+  qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qDiff(); else if(qsel===1) qFilt(); else qRatio();
+  qx.globalAlpha=1;
+}
+function qDiff(){
+  lab(qx,qw*0.04,qh*0.13,"what subtraction keeps",col.ink,11);
+  const L=qw*0.10,R=qw*0.90;
+  const bars=[["timepoint 1",0.30,0.72],["timepoint 2",0.33,0.70],["the change",0.03,0.14]];
+  bars.forEach(([nm,sig,tot],i)=>{
+    const y=qh*0.30+i*qh*0.21;
+    const w=(R-L);
+    qx.strokeStyle=col.rule; qx.strokeRect(L,y-qh*0.055,w,qh*0.11);
+    qx.fillStyle=col.accent; qx.globalAlpha=(.25+.75*qm)*0.55;
+    qx.fillRect(L,y-qh*0.055,w*sig,qh*0.11);
+    qx.fillStyle=col.accent2; qx.globalAlpha=(.25+.75*qm)*0.25;
+    qx.fillRect(L+w*sig,y-qh*0.055,w*(tot-sig),qh*0.11);
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,qw*0.04,y,nm,i===2?col.accent2:col.muted,9.5);
+  });
+  lab(qx,L,qh*0.92,"signal",col.accent,10);
+  lab(qx,L+qw*0.16,qh*0.92,"noise",col.accent2,10);
+}
+function qFilt(){
+  lab(qx,qw*0.04,qh*0.13,"the filter drifts with the cohort",col.ink,11);
+  const L=qw*0.10,R=qw*0.92,base=qh*0.78,top=qh*0.32;
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,base); qx.lineTo(R,base); qx.stroke();
+  const drift=(Math.sin(qT*0.6)*0.5+0.5);
+  [[6.0,1.0,col.accent,0],[6.0+drift*2.4,1.0+drift*0.7,col.accent2,1]].forEach(([pk,dp,c])=>{
+    qx.strokeStyle=c; qx.lineWidth=1.9; qx.beginPath();
+    for(let i=0;i<=70;i++){
+      const t=i*0.4;
+      const v=Math.pow(t/pk,pk*pk/(dp*dp))*Math.exp(-(t-pk)*pk/(dp*dp));
+      const X=L+(R-L)*(i/80), Y=base-(base-top)*Math.min(1,isFinite(v)?v:0);
+      i?qx.lineTo(X,Y):qx.moveTo(X,Y);
+    }
+    qx.stroke();
+  });
+  lab(qx,qw*0.94,qh*0.36,"baseline",col.accent,10,"right");
+  lab(qx,qw*0.94,qh*0.48,"follow-up",col.accent2,10,"right");
+  lab(qx,L,qh*0.90,"same neurons would give less alignment",col.accent2,10);
+}
+function qRatio(){
+  lab(qx,qw*0.04,qh*0.13,"a ratio, and its tail",col.ink,11);
+  const L=qw*0.10,R=qw*0.92,B=qh*0.78,T=qh*0.32;
+  qx.strokeStyle=col.rule; qx.lineWidth=1;
+  qx.beginPath(); qx.moveTo(L,B); qx.lineTo(R,B); qx.stroke();
+  qx.strokeStyle=col.accent2; qx.lineWidth=1.9; qx.beginPath();
+  for(let i=0;i<=90;i++){
+    const f=i/90, x=0.05+f*2.6;
+    const v=Math.exp(-Math.pow(Math.log(x)+0.1,2)*2.2)/x;
+    const X=L+(R-L)*f, Y=B-(B-T)*Math.min(1,v*0.75);
+    i?qx.lineTo(X,Y):qx.moveTo(X,Y);
+  }
+  qx.stroke();
+  const p=(qT*0.35)%1;
+  const x2=L+(R-L)*(0.55+p*0.42);
+  qx.fillStyle=col.accent; qx.globalAlpha=(.25+.75*qm)*0.8;
+  qx.beginPath(); qx.arc(x2,B-6,3.4,0,Math.PI*2); qx.fill(); qx.globalAlpha=.25+.75*qm;
+  lab(qx,qw*0.56,qh*0.40,"heavy right tail",col.accent2,10);
+  lab(qx,L,qh*0.90,"from occasions when the denominator is small",col.muted,10);
+}
+
+// ---- page 2 : change score reliability
+const cc=document.getElementById("cap"), cx=cc.getContext("2d");
+let cw2=0,ch2=0,rel=0.75,seed=71,cT=0,res=null;
+const RTRUE=0.40;
+function capResize(){ const r=fitCanvas(cc); if(r){ cw2=r.width; ch2=r.height; } }
+function compute(){
+  const r=rng(seed), N=220;
+  const bx=[],by=[];
+  for(let i=0;i<N;i++){
+    const trueChangeBrain=gauss(r);
+    const trueChangeCog = RTRUE*trueChangeBrain + Math.sqrt(1-RTRUE*RTRUE)*gauss(r);
+    const e=Math.sqrt((1-rel)/rel);
+    // each timepoint carries independent error; the change inherits both
+    const obsB = trueChangeBrain + e*gauss(r)*Math.SQRT2;
+    const obsC = trueChangeCog   + e*gauss(r)*Math.SQRT2;
+    bx.push(obsB); by.push(obsC);
+  }
+  const robs=pear(bx,by);
+  const r12=0.55;
+  const relChange=Math.max(0,(rel-r12)/(1-r12));
+  return {x:bx,y:by,robs:robs,relChange:relChange};
+}
+function recompute(){ res=compute(); }
+function capFrame(){
+  if(!cw2) return;
+  cT+=dt;
+  if(!res) recompute();
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.09,R=cw2*0.58,T=ch2*0.14,B=ch2*0.82;
+  cx.strokeStyle=col.rule; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,B); cx.moveTo(L,T); cx.lineTo(L,B); cx.stroke();
+  const PX=v=>L+(R-L)*((Math.max(-4,Math.min(4,v))+4)/8);
+  const PY=v=>B-(B-T)*((Math.max(-4,Math.min(4,v))+4)/8);
+  res.x.forEach((v,i)=>{
+    cx.fillStyle=col.accent; cx.globalAlpha=.4;
+    cx.beginPath(); cx.arc(PX(v),PY(res.y[i]),2.2,0,Math.PI*2); cx.fill();
+  });
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.accent2; cx.lineWidth=2;
+  cx.beginPath(); cx.moveTo(PX(-4),PY(-4*res.robs)); cx.lineTo(PX(4),PY(4*res.robs)); cx.stroke();
+  cx.strokeStyle=col.muted; cx.setLineDash([4,3]); cx.lineWidth=1.2; cx.globalAlpha=.7;
+  cx.beginPath(); cx.moveTo(PX(-4),PY(-4*RTRUE)); cx.lineTo(PX(4),PY(4*RTRUE)); cx.stroke();
+  cx.setLineDash([]); cx.globalAlpha=1;
+  lab(cx,L,ch2*0.07,"each dot is one person",col.ink,10.5);
+  lab(cx,(L+R)/2,ch2*0.95,"change in brain measure",col.muted,10,"center");
+  cx.save(); cx.translate(cw2*0.034,(T+B)/2); cx.rotate(-Math.PI/2);
+  lab(cx,0,0,"change in cognition",col.muted,10,"center"); cx.restore();
+  const rx=cw2*0.63;
+  lab(cx,rx,T+2,"observed correlation",col.muted,10);
+  cx.save();
+  cx.font="600 "+Math.round(Math.min(cw2*0.068,28))+"px "+MONO;
+  cx.fillStyle=col.accent2; cx.textBaseline="middle";
+  cx.fillText("r = "+res.robs.toFixed(2), rx, T+30);
+  cx.restore();
+  lab(cx,rx,T+58,"true correlation 0.40",col.ink,10.5);
+  lab(cx,rx,T+80,"per-measure reliability "+rel.toFixed(2),col.muted,10);
+  lab(cx,rx,T+98,"change-score reliability "+res.relChange.toFixed(2),
+      res.relChange<0.5?col.accent2:col.accent,10.5);
+  lab(cx,rx,T+120,"assuming r12 = 0.55",col.muted,9.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("r-60",rel===0.60); press("r-75",rel===0.75); press("r-90",rel===0.90);
+  recompute();
+  document.getElementById("hint").textContent =
+    "test-retest "+rel.toFixed(2)+": change-score reliability "+res.relChange.toFixed(2)+
+    ", and a true 0.40 shows up as "+res.robs.toFixed(2)+".";
+}
+document.getElementById("r-60").onclick=()=>{rel=0.60;upd();};
+document.getElementById("r-75").onclick=()=>{rel=0.75;upd();};
+document.getElementById("r-90").onclick=()=>{rel=0.90;upd();};
+document.getElementById("redraw").onclick=()=>{seed=(seed*7919+13)%100000;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
